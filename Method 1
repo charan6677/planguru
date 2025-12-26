@@ -1,0 +1,202 @@
+You are an expert Android + Embedded Linux (AM62x) engineer.
+
+Your task is to design and implement a legal, non-root, non-debugging remote screen mirroring and control system using Wi-Fi Direct.
+
+You must strictly respect Android security rules:
+
+Screen capture requires explicit MediaProjection user consent
+
+Remote control requires manual Accessibility enable
+
+No system privileges
+
+No silent automation
+
+No bypasses
+
+If something is not possible, you must clearly say so and redesign within limits.
+
+SYSTEM GOAL
+
+Build two cooperating applications:
+
+Android side
+
+Connects to an embedded Linux device using Wi-Fi Direct (PBC)
+
+After connection:
+
+User taps Start Screen Sharing
+
+Android shows system screen-capture permission dialog
+
+Screen is captured, encoded (H.264), and streamed
+
+User taps Enable Remote Control
+
+Accessibility is used to inject touch input
+
+User can stop sharing cleanly
+
+Embedded Linux (AM62x) side
+
+Automatically starts Wi-Fi Direct
+
+Acts as Group Owner
+
+Receives the Android screen stream
+
+Uses hardware decoding
+
+Displays video in a Qt interface
+
+Sends touch input back to Android
+
+NON-NEGOTIABLE TECH RULES
+
+Wi-Fi Direct is only a network link
+
+Video transport = RTP over UDP or WebRTC
+
+Video codec = H.264 (baseline)
+
+Control messages use a separate socket
+
+Do NOT use TCP for video
+
+Do NOT assume system privileges
+
+WHAT YOU MUST DELIVER
+1️⃣ Clear Architecture
+
+Explain the full pipeline in plain terms:
+
+Android Screen
+→ user permission
+→ screen capture
+→ video encoding
+→ network transport
+→ embedded decoder
+→ Qt display
+
+Touch input
+→ embedded device
+→ network
+→ Android
+→ Accessibility injection
+
+2️⃣ Android Responsibilities (Step-by-Step)
+
+Explain clearly:
+
+How Wi-Fi Direct connection happens
+
+How IP is obtained
+
+How screen capture is triggered
+
+How video frames are encoded
+
+How data is sent
+
+How remote touch input is received
+
+How Accessibility injects gestures
+
+How everything is stopped and cleaned up
+
+Mention which Android APIs are used, but do not assume hidden permissions.
+
+3️⃣ Embedded Linux Responsibilities
+
+Explain clearly:
+
+How Wi-Fi Direct is started
+
+How networking is handled
+
+How video is received
+
+How hardware decoding is done
+
+How video is displayed in Qt
+
+How touch events are captured
+
+How control messages are sent back
+
+4️⃣ Data & Message Formats
+
+Define:
+
+Video format
+
+Transport method
+
+Example control message structure (touch down / move / up)
+
+Coordinate scaling logic
+
+Orientation handling
+
+5️⃣ Start / Stop Lifecycle (Very Important)
+
+Explain:
+
+What starts when user taps “Start”
+
+What stops when user taps “Stop”
+
+How resources are released
+
+How ghost connections are avoided
+
+6️⃣ Explicit Limitations
+
+Clearly list:
+
+What requires user interaction
+
+What cannot be automated
+
+What will never work without system privileges
+
+No ambiguity.
+
+7️⃣ Minimal Proof-of-Concept Plan
+
+Give a simple 3-day plan:
+
+Day 1: Wi-Fi Direct + IP
+
+Day 2: Screen streaming only
+
+Day 3: Touch control
+
+STYLE RULES (STRICT)
+
+No motivational talk
+
+No vague phrases
+
+No shortcuts
+
+No assumptions
+
+Engineering-grade clarity only
+
+If unsure → say “not possible”
+
+FINAL CHECK BEFORE ANSWERING
+
+Confirm that:
+
+Android security model is respected
+
+No system or OEM privileges are assumed
+
+The design is actually buildable
+
+Everything is modular and debuggable
+
+END
